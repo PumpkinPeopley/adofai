@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Dance of Fire and Ice</title>
+  <meta name="description" content="The framework in the game is incredibly comprehendible as all you need to do is to press one button, switching up between blue and red globe that are spinning.">
+  
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "A Dance of Fire and Ice",
+    "description": "The framework in the game is incredibly comprehendible as all you need to do is to press one button, switching up between blue and red globe that are spinning",
+    "applicationCategory": "GameApplication",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "bestRating": "5",
+      "worstRating": "1",
+      "ratingValue": "5",
+      "ratingCount": "3"
+    }
+  }
+  </script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .game-container {
+      width: 100%;
+      max-width: 960px;
+      background-color: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-header {
+      padding: 16px 20px;
+      background-color: #252525;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .game-header h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .game-frame {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%; /* 16:9 Aspect Ratio */
+      background-color: #000;
+    }
+
+    .game-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .game-footer {
+      padding: 12px 20px;
+      background-color: #252525;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn-fullscreen {
+      background-color: #3a3a3a;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background-color 0.2s;
+    }
+
+    .btn-fullscreen:hover {
+      background-color: #505050;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="game-container">
+    <header class="game-header">
+      <h1>A Dance of Fire and Ice</h1>
+    </header>
+
+    <div class="game-frame" id="game-wrapper">
+      <iframe 
+        id="game-iframe"
+        src="https://htmlxm.github.io/h8/a-dance-of-fire-and-ice/" 
+        title="A Dance of Fire and Ice"
+        allowfullscreen
+        scrolling="no">
+      </iframe>
+    </div>
+
+    <footer class="game-footer">
+      <button class="btn-fullscreen" onclick="toggleFullscreen()">Fullscreen</button>
+    </footer>
+  </main>
+
+  <script>
+    function toggleFullscreen() {
+      const iframe = document.getElementById('game-iframe');
+      if (iframe.requestFullscreen) {
+        iframe.requestFullscreen();
+      } else if (iframe.webkitRequestFullscreen) { /* Safari */
+        iframe.webkitRequestFullscreen();
+      } else if (iframe.msRequestFullscreen) { /* IE11 */
+        iframe.msRequestFullscreen();
+      }
+    }
+  </script>
+
+</body>
+</html>
